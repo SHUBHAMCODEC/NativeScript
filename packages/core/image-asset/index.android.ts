@@ -26,20 +26,29 @@ export class ImageAsset extends ImageAssetBase {
 	}
 
 	public getImageAsync(callback: (image, error) => void) {
-		org.nativescript.widgets.Utils.loadImageAsync(
-			ad.getApplicationContext(),
-			this.android,
-			JSON.stringify(this.options || {}),
-			Screen.mainScreen.widthPixels,
-			Screen.mainScreen.heightPixels,
-			new org.nativescript.widgets.Utils.AsyncImageCallback({
-				onSuccess(bitmap) {
-					callback(bitmap, null);
-				},
-				onError(ex) {
-					callback(null, ex);
-				},
-			})
-		);
+ if (this.options) {
+        if (typeof this.options.width === 'string') {
+            this.options.width = parseInt(this.options.width, 10);
+        }
+        if (typeof this.options.height === 'string') {
+            this.options.height = parseInt(this.options.height, 10);
+        }
+    }
+
+    org.nativescript.widgets.Utils.loadImageAsync(
+        ad.getApplicationContext(),
+        this.android,
+        JSON.stringify(this.options || {}),
+        Screen.mainScreen.widthPixels,
+        Screen.mainScreen.heightPixels,
+        new org.nativescript.widgets.Utils.AsyncImageCallback({
+            onSuccess(bitmap) {
+                callback(bitmap, null);
+            },
+            onError(ex) {
+                callback(null, ex);
+            },
+        })
+    );
 	}
 }
